@@ -1,0 +1,264 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body.login-body {
+  font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  color: #111111;
+  background-color: #fdf5f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* ── SVG avatar transform origins (mirror GSAP transformOrigin) ── */
+.mySVG g { transform-box: fill-box; }
+.mySVG .eyeL, .mySVG .eyeR, .mySVG .nose, .mySVG .mouth,
+.mySVG .chin, .mySVG .outerEar, .mySVG .earHair, .mySVG .tooth,
+.mySVG .tongue {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+.mySVG .face, .mySVG .eyebrow {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+.mySVG .hair {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.mySVG .armL {
+  transform-box: fill-box;
+  transform-origin: top left;
+}
+.mySVG .armR {
+  transform-box: fill-box;
+  transform-origin: top right;
+}
+.mySVG .twoFingers {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+}
+
+.login-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+  padding: 2.25em;
+  font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+}
+
+/* SVG Avatar */
+.svg-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 1.5em;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.svg-container-inner {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  padding-bottom: 100%;
+}
+
+.svg-container-inner svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.svg-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  border: solid 2.5px #ce182a;
+  border-radius: 50%;
+}
+
+/* Title */
+.login-title {
+  text-align: center;
+  font-size: 1.15em;
+  font-weight: 700;
+  color: #353538;
+  margin-bottom: 1.2em;
+  line-height: 1.25;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 0.82em;
+  margin-bottom: 1.2em;
+  margin-top: -0.8em;
+}
+
+/* Input Groups */
+.input-group {
+  margin: 0 0 1.5em;
+  position: relative;
+}
+
+.input-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.input-group label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.9em;
+  color: #ce182a;
+  font-weight: 700;
+}
+
+.input-group input[type='email'],
+.input-group input[type='password'],
+.input-group input[type='text'] {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 1em;
+  background-color: #fdf5f3;
+  border: 2px solid #ce182a;
+  border-radius: 10px;
+  font-size: 1em;
+  color: #353538;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  transition: box-shadow 0.2s linear, border-color 0.25s ease-out;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.12);
+  border-color: #a5121f;
+}
+
+/* Password toggle */
+.show-password-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.85em;
+  color: #555;
+  width: fit-content;
+}
+
+.show-password-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #ce182a;
+  cursor: pointer;
+}
+
+/* Login Button */
+.btn-login {
+  display: block;
+  width: 100%;
+  height: 54px;
+  padding: 0;
+  background-color: #ce182a;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.05em;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, transform 0.1s ease;
+  margin-top: 0.5em;
+}
+
+.btn-login:hover {
+  background-color: #a5121f;
+}
+
+.btn-login:active {
+  transform: scale(0.98);
+}
+
+.btn-login:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Error message */
+.error-msg {
+  color: #ce182a;
+  font-size: 0.82em;
+  margin-top: 6px;
+}
+
+/* Session panel (after login) */
+.session-panel {
+  text-align: center;
+  padding: 0.5em 0 0.25em;
+}
+
+.session-line {
+  color: #888;
+  font-size: 0.82em;
+}
+
+.session-name {
+  color: #353538;
+  font-weight: 700;
+  font-size: 1.1em;
+  margin: 4px 0 2px;
+}
+
+.session-role {
+  color: #ce182a;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 1.4em;
+}
+
+.login-card.logged-in #loginForm,
+.login-card.logged-in .login-title,
+.login-card.logged-in .login-subtitle {
+  display: none;
+}
+
+.demo-hint {
+  text-align: center;
+  color: #b08a84;
+  font-size: 0.78em;
+  margin-top: 1em;
+}
